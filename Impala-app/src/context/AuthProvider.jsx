@@ -1,11 +1,12 @@
 import {
+  createUserWithEmailAndPassword,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
 import { useEffect, useMemo, useState } from "react";
-import { auth } from "../firebase";
+import { auth } from "../firebase/firebase";
 import { AuthContext } from "./authContext";
 
 export default function AuthProvider({ children }) {
@@ -24,6 +25,7 @@ export default function AuthProvider({ children }) {
       user,
       loading,
       login: (email, password) => signInWithEmailAndPassword(auth, email, password),
+      signUp: (email, password) => createUserWithEmailAndPassword(auth, email, password),
       logout: () => signOut(auth),
       resetPassword: (email) => sendPasswordResetEmail(auth, email),
     }),
