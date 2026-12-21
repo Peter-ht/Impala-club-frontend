@@ -22,4 +22,5 @@
 
 # Deployment
 - Deployed the frontend to vercel app
+- https://impala-app.vercel.app/
 
